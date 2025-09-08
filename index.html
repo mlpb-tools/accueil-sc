@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide d'Accueil Service Civique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">🌟 Guide d'Accueil Service Civique</h1>
+                <p class="text-xl opacity-90">Votre parcours d'engagement commence ici</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center space-x-2 md:space-x-6 py-4">
+                <button onclick="showSection('accueil')" class="nav-btn px-4 py-2 rounded-lg font-medium transition-colors bg-blue-600 text-white">Accueil</button>
+                <button onclick="showSection('preparation')" class="nav-btn px-4 py-2 rounded-lg font-medium transition-colors text-gray-600 hover:bg-gray-100">Préparation</button>
+                <button onclick="showSection('mission')" class="nav-btn px-4 py-2 rounded-lg font-medium transition-colors text-gray-600 hover:bg-gray-100">Ma Mission</button>
+                <button onclick="showSection('ressources')" class="nav-btn px-4 py-2 rounded-lg font-medium transition-colors text-gray-600 hover:bg-gray-100">Ressources</button>
+                <button onclick="showSection('bilan')" class="nav-btn px-4 py-2 rounded-lg font-medium transition-colors text-gray-600 hover:bg-gray-100">Bilan</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Section Accueil -->
+        <div id="accueil" class="section">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Bienvenue dans votre Service Civique ! 🎉</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Félicitations pour votre engagement ! Ce guide vous accompagnera tout au long de votre parcours. 
+                    Explorez chaque section pour découvrir tout ce dont vous avez besoin pour réussir votre mission.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover text-center">
+                    <div class="text-4xl mb-4">📋</div>
+                    <h3 class="font-bold text-lg mb-2">Préparation</h3>
+                    <p class="text-gray-600 text-sm">Documents et démarches essentielles</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover text-center">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="font-bold text-lg mb-2">Mission</h3>
+                    <p class="text-gray-600 text-sm">Objectifs et suivi de votre engagement</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover text-center">
+                    <div class="text-4xl mb-4">📚</div>
+                    <h3 class="font-bold text-lg mb-2">Ressources</h3>
+                    <p class="text-gray-600 text-sm">Outils et contacts utiles</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover text-center">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="font-bold text-lg mb-2">Bilan</h3>
+                    <p class="text-gray-600 text-sm">Évaluation et valorisation</p>
+                </div>
+            </div>
+
+            <!-- Progression -->
+            <div class="bg-white rounded-xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4">📈 Votre Progression</h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium">Documents complétés</span>
+                            <span class="text-sm text-gray-600" id="docs-progress">0/5</span>
+                        </div>
+                        <div class="bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full progress-bar" style="width: 0%" id="docs-bar"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium">Formations suivies</span>
+                            <span class="text-sm text-gray-600" id="formation-progress">0/3</span>
+                        </div>
+                        <div class="bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-600 h-2 rounded-full progress-bar" style="width: 0%" id="formation-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Préparation -->
+        <div id="preparation" class="section hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">📋 Préparation de votre Service Civique</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-blue-600">📄 Documents Essentiels</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="doc-checkbox w-5 h-5 text-blue-600 rounded" onchange="updateProgress()">
+                            <span>Contrat de Service Civique signé</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="doc-checkbox w-5 h-5 text-blue-600 rounded" onchange="updateProgress()">
+                            <span>Attestation de sécurité sociale</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="doc-checkbox w-5 h-5 text-blue-600 rounded" onchange="updateProgress()">
+                            <span>RIB pour l'indemnisation</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="doc-checkbox w-5 h-5 text-blue-600 rounded" onchange="updateProgress()">
+                            <span>Certificat médical d'aptitude</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="doc-checkbox w-5 h-5 text-blue-600 rounded" onchange="updateProgress()">
+                            <span>Attestation d'assurance responsabilité civile</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-green-600">🎓 Formations Obligatoires</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="formation-checkbox w-5 h-5 text-green-600 rounded" onchange="updateProgress()">
+                            <span>Formation civique et citoyenne</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="formation-checkbox w-5 h-5 text-green-600 rounded" onchange="updateProgress()">
+                            <span>Formation PSC1 (Premiers Secours)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="formation-checkbox w-5 h-5 text-green-600 rounded" onchange="updateProgress()">
+                            <span>Formation spécifique à la mission</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-xl">
+                <h4 class="font-bold text-yellow-800 mb-2">💡 Conseils Pratiques</h4>
+                <ul class="text-yellow-700 space-y-2">
+                    <li>• Préparez tous vos documents avant le premier jour</li>
+                    <li>• Inscrivez-vous rapidement aux formations obligatoires</li>
+                    <li>• N'hésitez pas à poser des questions à votre tuteur</li>
+                    <li>• Gardez des copies de tous vos documents</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section Mission -->
+        <div id="mission" class="section hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">🎯 Ma Mission de Service Civique</h2>
+            
+            <div class="grid lg:grid-cols-3 gap-6 mb-8">
+                <div class="lg:col-span-2 bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-4">📝 Fiche Mission</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Titre de la mission</label>
+                            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Ex: Accompagnement éducatif des jeunes">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Structure d'accueil</label>
+                            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Nom de l'organisme">
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Date de début</label>
+                                <input type="date" class="w-full p-3 border border-gray-300 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Date de fin</label>
+                                <input type="date" class="w-full p-3 border border-gray-300 rounded-lg">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Objectifs de la mission</label>
+                            <textarea class="w-full p-3 border border-gray-300 rounded-lg h-24" placeholder="Décrivez les objectifs principaux de votre mission..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-4">👥 Contacts Clés</h3>
+                    <div class="space-y-4">
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <h4 class="font-medium text-blue-800">Tuteur Principal</h4>
+                            <input type="text" class="w-full mt-2 p-2 border border-blue-200 rounded" placeholder="Nom">
+                            <input type="tel" class="w-full mt-2 p-2 border border-blue-200 rounded" placeholder="Téléphone">
+                            <input type="email" class="w-full mt-2 p-2 border border-blue-200 rounded" placeholder="Email">
+                        </div>
+                        <div class="p-3 bg-green-50 rounded-lg">
+                            <h4 class="font-medium text-green-800">Référent RH</h4>
+                            <input type="text" class="w-full mt-2 p-2 border border-green-200 rounded" placeholder="Nom">
+                            <input type="tel" class="w-full mt-2 p-2 border border-green-200 rounded" placeholder="Téléphone">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4">📊 Suivi Hebdomadaire</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-3">Semaine</th>
+                                <th class="text-left p-3">Activités Réalisées</th>
+                                <th class="text-left p-3">Difficultés</th>
+                                <th class="text-left p-3">Points Positifs</th>
+                            </tr>
+                        </thead>
+                        <tbody id="weekly-tracking">
+                            <tr class="border-b">
+                                <td class="p-3 font-medium">Semaine 1</td>
+                                <td class="p-3"><input type="text" class="w-full p-2 border rounded" placeholder="Activités..."></td>
+                                <td class="p-3"><input type="text" class="w-full p-2 border rounded" placeholder="Difficultés..."></td>
+                                <td class="p-3"><input type="text" class="w-full p-2 border rounded" placeholder="Points positifs..."></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button onclick="addWeek()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    ➕ Ajouter une semaine
+                </button>
+            </div>
+        </div>
+
+        <!-- Section Ressources -->
+        <div id="ressources" class="section hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">📚 Ressources et Outils</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover">
+                    <div class="text-3xl mb-4">🏛️</div>
+                    <h3 class="font-bold text-lg mb-2">Sites Officiels</h3>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• <a href="https://www.service-civique.gouv.fr/" target="_blank" class="text-blue-600 hover:underline">Service-civique.gouv.fr</a></li>
+                        <li>• <a href="https://www.service-civique.gouv.fr/page/lagence-du-service-civique" target="_blank" class="text-blue-600 hover:underline">Agence du Service Civique</a></li>
+                        <li>• <a href="https://moncompte.service-civique.gouv.fr/" target="_blank" class="text-blue-600 hover:underline">Mon compte volontaire</a></li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover">
+                    <div class="text-3xl mb-4">📞</div>
+                    <h3 class="font-bold text-lg mb-2">Numéros Utiles</h3>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Info Service Civique: <a href="tel:0140459700" class="text-blue-600 hover:underline">01 40 45 97 00</a></li>
+                        <li>• Urgences: <a href="tel:15" class="text-blue-600 hover:underline">15 (SAMU)</a> / <a href="tel:18" class="text-blue-600 hover:underline">18 (Pompiers)</a></li>
+                        <li>• Écoute Jeunes: <a href="tel:0800235236" class="text-blue-600 hover:underline">0800 235 236</a></li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover">
+                    <div class="text-3xl mb-4">💰</div>
+                    <h3 class="font-bold text-lg mb-2">Indemnisation</h3>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Indemnité État: 489,59€/mois</li>
+                        <li>• Prestation organisme: 111,35€/mois</li>
+                        <li>• Majoration si boursier: 111,35€/mois</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-purple-600">🎯 Développement Personnel</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-purple-50 rounded-lg">
+                            <h4 class="font-medium mb-2">Compétences à développer</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded">
+                                    <span class="text-sm">Communication</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded">
+                                    <span class="text-sm">Travail en équipe</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded">
+                                    <span class="text-sm">Gestion de projet</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded">
+                                    <span class="text-sm">Autonomie</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-orange-600">📅 Planning Type</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                            <span class="font-medium">Lundi</span>
+                            <span class="text-sm text-gray-600">9h-17h (Mission)</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                            <span class="font-medium">Mardi</span>
+                            <span class="text-sm text-gray-600">9h-17h (Mission)</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                            <span class="font-medium">Mercredi</span>
+                            <span class="text-sm text-gray-600">9h-17h (Mission)</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <span class="font-medium">Jeudi</span>
+                            <span class="text-sm text-gray-600">Formation (24h/an)</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                            <span class="font-medium">Vendredi</span>
+                            <span class="text-sm text-gray-600">9h-17h (Mission)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Bilan -->
+        <div id="bilan" class="section hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">📊 Bilan de votre Service Civique</h2>
+            
+            <div class="bg-blue-50 border-l-4 border-blue-400 p-6 rounded-r-xl mb-8">
+                <h3 class="font-bold text-blue-800 mb-2">ℹ️ À propos de ce bilan</h3>
+                <p class="text-blue-700">
+                    Ce bilan vous permet de faire le point sur votre expérience et de valoriser les compétences acquises. 
+                    Il vous sera utile pour vos futures candidatures et votre projet professionnel.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-green-600">✅ Missions Accomplies</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Principales réalisations</label>
+                            <textarea class="w-full p-3 border border-gray-300 rounded-lg h-24" placeholder="Décrivez vos principales réalisations..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Impact de votre action</label>
+                            <textarea class="w-full p-3 border border-gray-300 rounded-lg h-24" placeholder="Quel impact avez-vous eu ?"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-purple-600">🎯 Compétences Développées</h3>
+                    <div class="space-y-3">
+                        <div class="p-3 border border-gray-200 rounded-lg">
+                            <label class="flex items-center justify-between">
+                                <span>Communication orale</span>
+                                <select class="ml-4 p-1 border rounded">
+                                    <option>Débutant</option>
+                                    <option>Intermédiaire</option>
+                                    <option>Avancé</option>
+                                    <option>Expert</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="p-3 border border-gray-200 rounded-lg">
+                            <label class="flex items-center justify-between">
+                                <span>Travail en équipe</span>
+                                <select class="ml-4 p-1 border rounded">
+                                    <option>Débutant</option>
+                                    <option>Intermédiaire</option>
+                                    <option>Avancé</option>
+                                    <option>Expert</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="p-3 border border-gray-200 rounded-lg">
+                            <label class="flex items-center justify-between">
+                                <span>Gestion de projet</span>
+                                <select class="ml-4 p-1 border rounded">
+                                    <option>Débutant</option>
+                                    <option>Intermédiaire</option>
+                                    <option>Avancé</option>
+                                    <option>Expert</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="p-3 border border-gray-200 rounded-lg">
+                            <label class="flex items-center justify-between">
+                                <span>Adaptabilité</span>
+                                <select class="ml-4 p-1 border rounded">
+                                    <option>Débutant</option>
+                                    <option>Intermédiaire</option>
+                                    <option>Avancé</option>
+                                    <option>Expert</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-white rounded-xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold mb-4">📈 Évaluation Globale</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Satisfaction générale (1-10)</label>
+                        <input type="range" min="1" max="10" value="5" class="w-full" id="satisfaction-range" oninput="updateSatisfaction()">
+                        <div class="text-center mt-2">
+                            <span class="text-2xl font-bold text-blue-600" id="satisfaction-value">5</span>/10
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Recommanderiez-vous cette mission ?</label>
+                        <div class="space-y-2 mt-4">
+                            <label class="flex items-center space-x-2">
+                                <input type="radio" name="recommend" value="oui" class="text-green-600">
+                                <span>Oui, sans hésitation</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="radio" name="recommend" value="peut-etre" class="text-yellow-600">
+                                <span>Peut-être, avec des améliorations</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="radio" name="recommend" value="non" class="text-red-600">
+                                <span>Non, pas dans ces conditions</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <button onclick="generateBilan()" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg font-bold text-lg hover:from-blue-700 hover:to-purple-700 transition-all transform hover:scale-105">
+                    📄 Générer mon Bilan Complet
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">🌟 Service Civique - Votre engagement pour la société</p>
+            <p class="text-gray-400 text-sm">Guide d'accueil interactif - Version 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        let weekCount = 1;
+
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            
+            // Update navigation
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+            });
+            
+            event.target.classList.remove('text-gray-600', 'hover:bg-gray-100');
+            event.target.classList.add('bg-blue-600', 'text-white');
+            
+            // Add animation
+            document.getElementById(sectionName).classList.add('fade-in-up');
+        }
+
+        function updateProgress() {
+            const docCheckboxes = document.querySelectorAll('.doc-checkbox');
+            const formationCheckboxes = document.querySelectorAll('.formation-checkbox');
+            
+            const docsCompleted = Array.from(docCheckboxes).filter(cb => cb.checked).length;
+            const formationsCompleted = Array.from(formationCheckboxes).filter(cb => cb.checked).length;
+            
+            const docsTotal = docCheckboxes.length;
+            const formationsTotal = formationCheckboxes.length;
+            
+            // Update progress bars
+            const docsPercentage = (docsCompleted / docsTotal) * 100;
+            const formationsPercentage = (formationsCompleted / formationsTotal) * 100;
+            
+            document.getElementById('docs-progress').textContent = `${docsCompleted}/${docsTotal}`;
+            document.getElementById('formation-progress').textContent = `${formationsCompleted}/${formationsTotal}`;
+            
+            document.getElementById('docs-bar').style.width = `${docsPercentage}%`;
+            document.getElementById('formation-bar').style.width = `${formationsPercentage}%`;
+        }
+
+        function addWeek() {
+            weekCount++;
+            const tbody = document.getElementById('weekly-tracking');
+            const newRow = document.createElement('tr');
+            newRow.className = 'border-b';
+            newRow.innerHTML = `
+                <td class="p-3 font-medium">Semaine ${weekCount}</td>
+                <td class="p-3"><input type="text" class="w-full p-2 border rounded" placeholder="Activités..."></td>
+                <td class="p-3"><input type="text" class="w-full p-2 border rounded" placeholder="Difficultés..."></td>
+                <td class="p-3"><input type="text" class="w-full p-2 border rounded" placeholder="Points positifs..."></td>
+            `;
+            tbody.appendChild(newRow);
+        }
+
+        function updateSatisfaction() {
+            const value = document.getElementById('satisfaction-range').value;
+            document.getElementById('satisfaction-value').textContent = value;
+        }
+
+        function generateBilan() {
+            alert('🎉 Votre bilan a été généré avec succès !\n\nVous pouvez maintenant le télécharger et l\'utiliser pour valoriser votre expérience de Service Civique dans vos candidatures futures.');
+        }
+
+        // Initialize progress on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97bd4f0864086eeb',t:'MTc1NzMyMjU4NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
